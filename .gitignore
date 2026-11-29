@@ -1,0 +1,26 @@
+node_modules/
+.env
+.env.*
+!.env.example
+!client/.env.example
+client/dist/
+server/logs/
+.DS_Store
+npm-debug.log*
+coverage/
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build files
+client/dist/
+server/logs/
+
+# Local files
+.DS_Store
+npm-debug.log*
+coverage/
