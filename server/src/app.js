@@ -42,7 +42,7 @@ if (!serverConfig.isProduction) app.use(morgan('dev'));
 
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 200,
+  max: serverConfig.nodeEnv === 'test' ? 10000 : 200,
   standardHeaders: true,
   legacyHeaders: false,
   message: {

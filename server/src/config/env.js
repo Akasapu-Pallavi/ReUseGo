@@ -14,10 +14,13 @@ const localOrigins = [
   'http://127.0.0.1:5174',
 ];
 
+export const getServerPort = (environment = process.env) =>
+  Number(environment.PORT || environment.SERVER_PORT || 5000);
+
 export const serverConfig = Object.freeze({
   nodeEnv: process.env.NODE_ENV || 'development',
   isProduction,
-  port: Number(process.env.SERVER_PORT || process.env.PORT || 5000),
+  port: getServerPort(),
   mongoUri: process.env.MONGODB_URI || (isProduction ? '' : 'mongodb://127.0.0.1:27017/reusego'),
   jwtSecret: process.env.JWT_SECRET || (isProduction ? '' : 'development-secret-key'),
   clientOrigins: configuredOrigins
@@ -32,7 +35,19 @@ export const assertProductionConfiguration = (configuration = serverConfig) => {
   if (!configuration.mongoUri) missing.push('MONGODB_URI');
   if (!configuration.jwtSecret || configuration.jwtSecret.length < 32) missing.push('JWT_SECRET (at least 32 characters)');
   if (!configuration.clientOrigins?.length) missing.push('CLIENT_ORIGIN or CLIENT_ORIGINS');
-  if (!Number.isInteger(configuration.port) || configuration.port < 1 || configuration.port > 65535) missing.push('SERVER_PORT or PORT');
+  else if (configuration.clientOrigins.some((origin) => {
+    if (origin.includes('*')) return true;
+    try {
+      const parsedOrigin = new URL(origin);
+      return parsedOrigin.protocol !== 'https:' || parsedOrigin.origin !== origin ||
+        Boolean(parsedOrigin.username || parsedOrigin.password);
+    } catch {
+      return true;
+    }
+  })) {
+    missing.push('CLIENT_ORIGIN or CLIENT_ORIGINS (HTTPS origins only; no paths or wildcards)');
+  }
+  if (!Number.isInteger(configuration.port) || configuration.port < 1 || configuration.port > 65535) missing.push('PORT or SERVER_PORT');
   if (missing.length) {
     throw new Error(`Missing or invalid production configuration: ${missing.join(', ')}`);
   }

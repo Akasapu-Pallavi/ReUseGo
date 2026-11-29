@@ -10,7 +10,7 @@ const startServer = async () => {
     throw new Error('Backend startup requires a working MongoDB connection');
   }
 
-  app.listen(serverConfig.port, () => {
+  app.listen(serverConfig.port, '0.0.0.0', () => {
     logger.info('server_started', { port: serverConfig.port, environment: serverConfig.nodeEnv });
   });
 };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { assertProductionConfiguration } from '../src/config/env.js';
+import { assertProductionConfiguration, getServerPort } from '../src/config/env.js';
 
 const validProductionConfig = {
   isProduction: true,
@@ -25,7 +25,25 @@ test('production configuration rejects missing required settings without printin
   );
 });
 
+test('production CORS origins must be exact HTTPS origins', () => {
+  for (const origin of [
+    'http://reusego.example.com',
+    'https://reusego.example.com/path',
+    'https://*.vercel.app',
+  ]) {
+    assert.throws(
+      () => assertProductionConfiguration({ ...validProductionConfig, clientOrigins: [origin] }),
+      /HTTPS origins only/
+    );
+  }
+});
+
 test('production configuration accepts required values and development mode keeps local defaults', () => {
   assert.doesNotThrow(() => assertProductionConfiguration(validProductionConfig));
   assert.doesNotThrow(() => assertProductionConfiguration({ isProduction: false }));
+});
+
+test('Render PORT takes precedence over the local SERVER_PORT setting', () => {
+  assert.equal(getServerPort({ PORT: '10000', SERVER_PORT: '5000' }), 10000);
+  assert.equal(getServerPort({ SERVER_PORT: '5170' }), 5170);
 });
