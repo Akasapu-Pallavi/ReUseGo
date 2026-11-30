@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { getMongoConnectionHint } from '../src/config/db.js';
 import { assertProductionConfiguration, getServerPort } from '../src/config/env.js';
 
 const validProductionConfig = {
@@ -12,10 +13,6 @@ const validProductionConfig = {
 
 test('production configuration rejects missing required settings without printing values', () => {
   assert.throws(
-    () => assertProductionConfiguration({ ...validProductionConfig, mongoUri: '' }),
-    /MONGODB_URI/
-  );
-  assert.throws(
     () => assertProductionConfiguration({ ...validProductionConfig, jwtSecret: 'short' }),
     /JWT_SECRET/
   );
@@ -23,6 +20,23 @@ test('production configuration rejects missing required settings without printin
     () => assertProductionConfiguration({ ...validProductionConfig, clientOrigins: [] }),
     /CLIENT_ORIGIN/
   );
+});
+
+test('production HTTP startup configuration can be valid while the database is unavailable', () => {
+  assert.doesNotThrow(() => assertProductionConfiguration({ ...validProductionConfig, mongoUri: '' }));
+});
+
+test('MongoDB startup diagnostics give actionable hints without including error messages', () => {
+  assert.match(
+    getMongoConnectionHint({ code: 18, message: 'mongodb://user:password@host' }),
+    /database username and password/
+  );
+  assert.match(
+    getMongoConnectionHint({ name: 'MongooseServerSelectionError', message: 'mongodb://user:password@host' }),
+    /network access IP allowlist/
+  );
+  assert.match(getMongoConnectionHint({ code: 'ENOTFOUND' }), /cluster hostname/);
+  assert.doesNotMatch(getMongoConnectionHint({ message: 'mongodb://user:password@host' }), /password@host/);
 });
 
 test('production CORS origins must be exact HTTPS origins', () => {

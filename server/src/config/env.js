@@ -32,7 +32,6 @@ export const assertProductionConfiguration = (configuration = serverConfig) => {
   if (!configuration.isProduction) return;
 
   const missing = [];
-  if (!configuration.mongoUri) missing.push('MONGODB_URI');
   if (!configuration.jwtSecret || configuration.jwtSecret.length < 32) missing.push('JWT_SECRET (at least 32 characters)');
   if (!configuration.clientOrigins?.length) missing.push('CLIENT_ORIGIN or CLIENT_ORIGINS');
   else if (configuration.clientOrigins.some((origin) => {

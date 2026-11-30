@@ -3,19 +3,41 @@ import { connectDB } from './config/db.js';
 import { assertProductionConfiguration, serverConfig } from './config/env.js';
 import { logger } from './utils/logger.js';
 
-const startServer = async () => {
-  assertProductionConfiguration();
+const startDatabaseConnection = async (retryDelayMs = 5000) => {
   const connected = await connectDB();
-  if (!connected && serverConfig.isProduction) {
-    throw new Error('Backend startup requires a working MongoDB connection');
-  }
+  if (connected || !serverConfig.mongoUri) return;
 
-  app.listen(serverConfig.port, '0.0.0.0', () => {
+  logger.warn('mongodb_retry_scheduled', { retryInMs: retryDelayMs });
+  const timer = setTimeout(() => {
+    startDatabaseConnection(Math.min(retryDelayMs * 2, 60000)).catch((error) => {
+      logger.error('mongodb_retry_failed', { errorType: error.name || 'Error' });
+    });
+  }, retryDelayMs);
+  timer.unref();
+};
+
+const startServer = () => {
+  assertProductionConfiguration();
+
+  const server = app.listen(serverConfig.port, '0.0.0.0', () => {
     logger.info('server_started', { port: serverConfig.port, environment: serverConfig.nodeEnv });
+    startDatabaseConnection().catch((error) => {
+      logger.error('mongodb_startup_failed', { errorType: error.name || 'Error' });
+    });
+  });
+
+  server.on('error', (error) => {
+    logger.error('server_listen_failed', {
+      errorType: error.name || 'Error',
+      errorCode: error.code || 'UNKNOWN',
+    });
+    process.exitCode = 1;
   });
 };
 
-startServer().catch((error) => {
+try {
+  startServer();
+} catch (error) {
   logger.error('server_startup_failed', { errorType: error.name || 'Error', reason: error.message });
   process.exitCode = 1;
-});
+}
