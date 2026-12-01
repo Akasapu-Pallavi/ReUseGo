@@ -16,6 +16,7 @@ The root [render.yaml](../render.yaml) is a Render Blueprint for the API:
 - Start command: `npm start`
 - Health check: `/api/ready`
 - Bind address and port: `0.0.0.0` and Render's `PORT`
+- Express trusts one Render proxy hop for client IP/rate-limit handling (`trust proxy: 1`), not all proxies
 
 In Render, connect the GitHub repository and create the service from `render.yaml`. Set these environment variables:
 
@@ -26,7 +27,7 @@ In Render, connect the GitHub repository and create the service from `render.yam
 | `JWT_SECRET` | Render-generated secret (at least 32 characters) |
 | `CLIENT_ORIGIN` | Exact deployed Vercel origin, e.g. `https://reusego.vercel.app` |
 
-Render supplies `PORT`; do not set it manually. To allow multiple fixed frontend domains, use `CLIENT_ORIGINS` with comma-separated HTTPS origins instead of `CLIENT_ORIGIN`. Do not use wildcard origins or include paths/trailing slashes. The backend rejects invalid production origins at startup. `/api/health` checks service health; `/api/ready` additionally requires MongoDB to be connected.
+Render supplies `PORT`; do not set it manually. The API binds to `0.0.0.0` before it attempts the database connection, so a delayed Atlas connection does not prevent the HTTP port from opening. To allow multiple fixed frontend domains, use `CLIENT_ORIGINS` with comma-separated HTTPS origins instead of `CLIENT_ORIGIN`. Do not use wildcard origins or include paths/trailing slashes. The backend rejects invalid production origins at startup. `/api/health` checks service health; `/api/ready` additionally requires MongoDB to be connected and returns 503 until it is ready. MongoDB connection errors are logged with troubleshooting hints but never include the URI or credentials.
 
 ## 3. Vercel frontend
 

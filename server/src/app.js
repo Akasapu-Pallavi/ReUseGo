@@ -18,6 +18,8 @@ import { serverConfig } from './config/env.js';
 const app = express();
 const allowedOrigins = new Set(serverConfig.clientOrigins);
 
+app.set('trust proxy', 1);
+
 app.use(
   cors({
     origin(origin, callback) {
