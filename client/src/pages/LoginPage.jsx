@@ -40,7 +40,7 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-[calc(100vh-80px)] max-w-6xl items-center justify-center px-6 py-16">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl md:grid-cols-2">
+      <div className="auth-card grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl md:grid-cols-2">
         <div className="hidden bg-gradient-to-br from-emerald-500 to-emerald-700 p-10 md:flex md:flex-col md:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.25em] text-emerald-100">Welcome back</p>
@@ -91,7 +91,7 @@ export default function LoginPage() {
             </div>
 
             {error ? (
-              <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+              <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
                 {error}
               </div>
             ) : null}

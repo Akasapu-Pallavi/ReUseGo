@@ -42,7 +42,7 @@ export default function RegisterPage() {
 
   return (
     <main className="mx-auto flex min-h-[calc(100vh-80px)] max-w-6xl items-center justify-center px-6 py-16">
-      <div className="w-full max-w-4xl rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl md:p-10">
+      <div className="auth-card w-full max-w-4xl rounded-3xl border border-slate-800 bg-slate-900 p-8 shadow-2xl md:p-10">
         <div className="mb-8 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-emerald-400">Create account</p>
           <h2 className="mt-3 text-3xl font-bold text-white">Start your recycling journey</h2>
@@ -149,13 +149,13 @@ export default function RegisterPage() {
           </div>
 
           {error ? (
-            <div className="md:col-span-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+            <div role="alert" className="md:col-span-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
               {error}
             </div>
           ) : null}
 
           {success ? (
-            <div className="md:col-span-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+            <div role="status" className="md:col-span-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
               {success}
             </div>
           ) : null}

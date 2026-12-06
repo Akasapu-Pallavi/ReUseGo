@@ -7,21 +7,22 @@
   line-height: 1.5;
   font-weight: 400;
   color: #18352a;
-  background: #f5faf4;
+  background: #f7faf6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color-scheme: light;
   --eco-green: #16834a;
+  --eco-green-dark: #116b3d;
   --eco-lime: #b7e65a;
   --eco-teal: #16b8a6;
   --eco-warm: #fff1c2;
-  --eco-background: #f5faf4;
+  --eco-background: #f7faf6;
   --eco-ink: #18352a;
-  --eco-muted: #60766a;
-  --eco-border: #e2ebe1;
-  --eco-card-shadow: 0 16px 45px rgba(34, 73, 48, 0.08);
+  --eco-muted: #526657;
+  --eco-border: #dce8dc;
+  --eco-card-shadow: 0 16px 38px rgba(34, 73, 48, 0.07);
 }
 
 html {
@@ -35,7 +36,7 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(183, 230, 90, 0.10), transparent 34rem),
+    radial-gradient(ellipse at 12% 0%, rgba(183, 230, 90, 0.12), transparent 34rem),
     var(--eco-background);
   color: var(--eco-ink);
 }
@@ -122,18 +123,18 @@ button {
 }
 
 .text-slate-400 {
-  color: #62786a !important;
+  color: #52695a !important;
 }
 
 .text-slate-500,
 .text-slate-600 {
-  color: #7a8d7f !important;
+  color: #536b5b !important;
 }
 
 .text-slate-700,
 .text-slate-800,
 .text-slate-900 {
-  color: #455e4d !important;
+  color: #344f3d !important;
 }
 
 .border-slate-800,
@@ -260,7 +261,7 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: #8a9b8e;
+  color: #63796a;
 }
 
 input:focus,
@@ -288,6 +289,42 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid rgba(22, 131, 74, 0.35);
   outline-offset: 2px;
+}
+
+main > [role="alert"],
+.auth-card [role="alert"] {
+  border-color: #e6c6c1 !important;
+  background: #fff4f2 !important;
+  color: #842f27 !important;
+}
+
+main > [role="status"]:not([aria-valuenow]),
+main[role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border: 1px solid var(--eco-border);
+  border-radius: 1.15rem;
+  padding: 1.15rem 1.25rem;
+  background: #fff;
+  color: var(--eco-muted) !important;
+  box-shadow: var(--eco-card-shadow);
+}
+
+main > [role="status"]:not([aria-valuenow])::before,
+main[role="status"]::before {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  border: 2px solid #cfe2d0;
+  border-top-color: var(--eco-green);
+  border-radius: 50%;
+  animation: eco-spin 800ms linear infinite;
+  content: "";
+}
+
+@keyframes eco-spin {
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
