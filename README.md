@@ -245,7 +245,7 @@ The live frontend is deployed on Vercel, the API on Render, and application data
 - Configure `NODE_ENV`, `MONGODB_URI`, `JWT_SECRET`, and the exact Vercel origin in Render's environment settings. Render supplies `PORT`.
 - The health endpoint is `/api/health`; `/api/ready` also checks the MongoDB connection.
 
-Keep the Atlas URI and JWT secret in Render's environment configuration. Never commit real environment files. For deployment steps, CORS configuration, and readiness checks, see [docs/deployment.md](docs/deployment.md).
+Keep the Atlas URI and JWT secret in Render's environment configuration. Never commit real environment files. For deployment steps, CORS configuration, and readiness checks, see [docs/deployment.md](docs\deployment.md).
 
 ## Screenshots
 
@@ -253,11 +253,11 @@ Screenshot placeholders are listed below. Add real captures under `docs/screensh
 
 | Screen | Placeholder |
 |---|---|
-| Landing page | `docs/screenshots/landing-page.png` |
-| Customer dashboard and pickup request | `docs/screenshots/customer-dashboard.png` |
-| Collector dashboard and active pickup | `docs/screenshots/collector-dashboard.png` |
-| Recycling center dashboard and inventory | `docs/screenshots/recycling-center-dashboard.png` |
-| Admin dashboard and matching tools | `docs/screenshots/admin-dashboard.png` |
+| Landing page | `docs\screenshots\landing-page.png` |
+| Customer dashboard and pickup request | `docs\screenshots\customer-dashboard.png` |
+| Collector dashboard and active pickup | `docs\screenshots\collector-dashboard.png` |
+| Recycling center dashboard and inventory | `docs\screenshots\recycling-center-dashboard.png` |
+| Admin dashboard and matching tools | `docs\screenshots\admin-dashboard.png` |
 
 ## Future improvements
 
