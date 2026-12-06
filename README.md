@@ -256,7 +256,11 @@ The live frontend is deployed on Vercel, the API on Render, and application data
 - Configure `NODE_ENV`, `MONGODB_URI`, `JWT_SECRET`, and the exact Vercel origin in Render's environment settings. Render supplies `PORT`.
 - The health endpoint is `/api/health`; `/api/ready` also checks the MongoDB connection.
 
-Keep the Atlas URI and JWT secret in Render's environment configuration. Never commit real environment files. For deployment steps, CORS configuration, and readiness checks, see [docs\deployment.md](docs\deployment.md).
+Keep the Atlas URI and JWT secret in Render's environment
+configuration. Never commit real environment files.
+
+For deployment steps, CORS configuration, and readiness
+checks, see [Deployment Guide](docs/deployment.md).
 
 ## Screenshots
 
