@@ -209,7 +209,18 @@ Start the Vite client from the `client` directory:
 npm run dev
 ```
 
-Open the frontend at [http://localhost:5174](http://localhost:5174). The local API defaults to port `5000`.
+## Live Demo
+
+Visit the deployed ReUseGo application:
+https://re-use-go.vercel.app
+
+## Running Locally
+
+After starting the frontend development server,
+open the local URL displayed in your terminal
+(usually http://localhost:5174).
+
+The local backend API defaults to http://localhost:5000.
 
 ### Optional local data setup
 
